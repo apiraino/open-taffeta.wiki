@@ -1,5 +1,4 @@
 Welcome to the open-taffeta wiki!
 
-### API endpoint
-
-### Caveats
+* [API endpoint](endpoints.md)
+* [Caveats](caveats.md)
