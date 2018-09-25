@@ -1,4 +1,4 @@
 Welcome to the open-taffeta wiki!
 
-* [API endpoint](Endpoints)
+* [API endpoints](Endpoints)
 * [Caveats](Caveats)
