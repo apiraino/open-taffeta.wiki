@@ -26,9 +26,9 @@ All responses are `application/json`.
         "detail": "error description"
     }
     ```
-- [] `/admin`: manage users (authenticated)
+- [ ] `/admin`: manage users (authenticated)
 - [x] `/users?active=true`: list of (active) guests (no auth, lol)
-- [] `PUT /door/<id>`: ring (human) or open door (from RPI)
+- [ ] `PUT /door/<id>`: ring (human) or open door (from RPI)
   (authenticated?)
   - request
     ```
@@ -50,7 +50,7 @@ All responses are `application/json`.
         "msg": "auth failed"
     }
     ```
-- [] `POST /door`: CRUD for doors
+- [ ] `POST /door`: CRUD for doors
   - response 201
     ```
     {
@@ -58,5 +58,5 @@ All responses are `application/json`.
         "creation_ts": "1533849560"
     }
     ```
-- [] `DELETE /door/<id>`: delete a door
+- [ ] `DELETE /door/<id>`: delete a door
   - response 204
