@@ -27,3 +27,37 @@ compile, try using [cargo fix](https://rust-lang-nursery.github.io/edition-guide
 (hopefully) automagically fix your code.
 
 As of latest nightly/stable (1.30 / 1.29) there should be [no more need to explicitate](https://github.com/apiraino/open-taffeta/commit/75b72562739c396f08de72016be2bf50a14f7911) 2018 edition.
+
+### Q: Why can't I compile anymore the `frank_jwt = "3.0.2"` crate?!
+``` bash
+$ cargo build
+...
+error: failed to run custom build command for `openssl v0.9.24`
+...
+```
+
+#### A: There were some backward-breaking changes in the `openssl-sys` crate
+Temporarily use a patched version, wait for [this](https://github.com/GildedHonour/frank_jwt/issues/45) to be merged, then update to the fixed `frank_jwt` package.
+``` git
+-frank_jwt = "3.0.2"
++# workaround for https://github.com/GildedHonour/frank_jwt/issues/45
++frank_jwt = { git = "https://github.com/koala-kalda/frank_jwt", rev = "79f145469cf5f5b17e1e1f9d707bae182f3e02b0" }
+```
+
+### Q: why oh why this error?!?!
+``` bash
+jman@valkyrie:~/Projects/rust/open-taffeta$ cargo_check
+   ...
+   Compiling rocket v0.3.17
+error[E0658]: The attribute `catch` is currently unknown to the compiler and may have meaning added to it in the future (see issue #29642)
+   --> /home/jman/.cargo/registry/src/github.com-1ecc6299db9ec823/rocket-0.3.17/src/http/status.rs:174:7
+    |
+174 |     #[catch(500)]
+    |       ^^^^^
+    |
+    = help: add #![feature(custom_attribute)] to the crate attributes to enable
+```
+#### A: Sorry, no idea :-(
+
+### Q: Edition 2018: `rocket_contrib` diesel procedural macro re-exports.
+#### A: not ready for prime time (as of December 2018)
