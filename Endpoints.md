@@ -27,7 +27,7 @@ All responses are `application/json`.
     }
     ```
 - [ ] `/admin`: manage users (authenticated)
-- [x] `/users?active=true`: list of (active) guests (no auth, lol)
+- [x] `/users?active=true`: list of (active) guests
 - [ ] `PUT /door/<id>`: ring (human) or open door (from RPI)
   (authenticated?)
   - request
@@ -50,7 +50,7 @@ All responses are `application/json`.
         "msg": "auth failed"
     }
     ```
-- [ ] `POST /door`: CRUD for doors
+- [x] `POST /door`: CRUD for doors
   - response 201
     ```
     {
