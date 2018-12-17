@@ -16,7 +16,12 @@ All responses are `application/json`.
   - response 201
     ```
     {
-        "user": user_data
+        "user": {
+            "id": 123,
+            "username": "john",
+            "email": "hey@email.com",
+            "token": "a1b2c3d4"
+        }
     }
     ```
   - response 400
@@ -58,5 +63,5 @@ All responses are `application/json`.
         "creation_ts": "1533849560"
     }
     ```
-- [ ] `DELETE /door/<id>`: delete a door
+- [x] `DELETE /door/<id>`: delete a door
   - response 204
