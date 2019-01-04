@@ -22,6 +22,7 @@ Rust Docker images for x86-64 and ARM/ARM64 as well:
 - `marcust/jessie-armhf-rust:nightly` ARMHF (358 MB) (latest is `jessie`)
 - `petrusv/rpi-raspbian-rust:nightly` ARMV7 (174 MB) (see [here](https://github.com/petrus-v/electronic_playground/tree/master/docker-rpi/raspbian/rust) to rebuild a more recent nightly)
 - `arm32v7/rust` ARMV7 (stable) [maybe nightly too](https://github.com/rust-lang/docker-rust/issues/14#issuecomment-438920406)
+- [Images from balena.io](https://www.balena.io/docs/reference/base-images/base-images)
 
 ### Crosscompiling for armv6
 
@@ -49,6 +50,24 @@ $ cat ~/.cargo/config
 [target.arm-unknown-linux-gnueabi]
 linker = "arm-linux-gnueabi-gcc"
 ```
+
+#### Error: cannot compile due to missing libssl-dev
+```
+[main]     failed to run custom build command for `openssl-sys v0.9.40`
+[main]     process didn't exit successfully: `/app/target/release/build/openssl-sys-8483e256e6c3aeda/build-script-main` (exit code: 101)
+[main]     --- stdout
+[main]     cargo:rerun-if-env-changed=ARMV7_UNKNOWN_LINUX_GNUEABIHF_OPENSSL_LIB_DIR
+[main]     cargo:rerun-if-env-changed=OPENSSL_LIB_DIR
+[main]     cargo:rerun-if-env-changed=ARMV7_UNKNOWN_LINUX_GNUEABIHF_OPENSSL_INCLUDE_DIR
+[main]     cargo:rerun-if-env-changed=OPENSSL_INCLUDE_DIR
+[main]     cargo:rerun-if-env-changed=ARMV7_UNKNOWN_LINUX_GNUEABIHF_OPENSSL_DIR
+[main]     cargo:rerun-if-env-changed=OPENSSL_DIR
+[main]     run pkg_config fail: "Failed to run `\"pkg-config\" \"--libs\" \"--cflags\" \"openssl\"`: No such file or directory (os error 2)"
+```
+
+#### Solution
+
+Install `libssl-dev`
 
 #### Error: Cannot link to sqlite3
 ```
@@ -104,7 +123,7 @@ deb http://raspbian.raspberrypi.org/raspbian/ stretch main contrib non-free rpi
 $ sudo apt dist-upgrade && apt upgrade
 ```
 
-#### The Rapsian image does not have free space: make some room (~2.2gb)
+#### The Raspian image does not have free space: make some room (~2.2gb)
 ```
 sudo apt purge wolfram-engine scratch* minecraft-pi sonic-pi dillo gpicview libreoffice* squeak-* qjackctl epiphany-* chromium-* vlc-* geany* greenfoot nodered smartsim bluej claws-* sense-*
 sudo apt-get clean
@@ -123,16 +142,58 @@ Crosscompile. Buy a faster Raspi model :^)
 
 Must run on the raspi.
 
-`https://hub.docker.com/u/armhfbuild` don't have anything recent
+`https://hub.docker.com/u/armhfbuild` doesn't have anything recent
 
 Image `FROM marcust/jessie-armhf-rust:nightly` does not work on Linux host:
 `standard_init_linux.go:190: exec user process caused "exec format error"`
 
 ([source](https://forums.docker.com/t/standard-init-linux-go-190-exec-user-process-caused-exec-format-error/49368))
 
+Tried installing Docker for `armhf` arch: https://docs.docker.com/install/linux/docker-ce/debian/
+
+Test container: `sudo docker run armhf/hello-world`
+
+Test also this: `sudo docker run -ti arm32v6/alpine:3.5 date`
+
+#### Error: cannot run Docker at all
+```
+$ docker
+Illegal instruction
+```
+
+#### Solution
+
+WTF, none. Docker CE is not available for Raspberry Pi model 1?
+
+#### Balena
+
+- Workflow:
+  - Install a Raspi image that autoconnects to the webpanel
+  - Add a remote to the repo on branch `balena`
+  - push to repo -> trigger image building and deploy the artifact on the device
+
+- Images are tailored for the network the device is in: you move the device in another place, you need to reflash the SD card.
+
+- Also a new flash SD for every application ??
+
+- Build is pretty slow:
+```
+[Info]     ┌─────────┬────────────┬───────────────────────┐
+[Info]     │ Service │ Image Size │ Build Time            │
+[Info]     ├─────────┼────────────┼───────────────────────┤
+[Info]     │ main    │ 834.58 MB  │ 13 minutes, 7 seconds │
+[Info]     └─────────┴────────────┴───────────────────────┘
+[Info]     Build finished in 13 minutes, 56 seconds
+```
+
+- Doesn't seem to work, at least on RPi Model 1.
+  - `balena login`
+  - `balena devices`
+  - `balena logs <UUID>`
+
 ### QEMU
 
-slow as real hardware.
+slow as real hardware. Acceleration (KVM) does not apply on ARM.
 
 ```
 $ sudo apt install qemu-system arm bridge ...
@@ -143,7 +204,7 @@ Then clone this script: https://ownyourbits.com/2017/02/06/raspbian-on-qemu-with
 
 The images `2018-11-13-raspbian-stretch-lite.img` and `2018-11-13-raspbian-stretch-full.img` dont have free space to install anything (see above on how to make room).
 
-Trying to expand the rapsian image (`/` partition)
+Trying to expand the raspian image (`/` partition)
 ```
 export IMG=2018-11-13-raspbian-stretch-lite.img
 # check partitions, note starting poitn
@@ -174,10 +235,7 @@ https://www.elinux.org/RPi_Resize_Flash_Partitions#Expand_the_partition
 
 - [A guide on crosscompiling](https://github.com/japaric/rust-cross)
 
-- [ ] [balena.io free infrastucture for xcompiling](https://www.balena.io/docs/learn/getting-started/raspberrypi3/rust)
-  - Install a Raspi image that autoconnects to the webpanel
-  - Add a remote to the repo on branch `balena`
-  - push to repo -> build the image and deploy the artifact on the device
+- [x] [balena.io free infrastucture for xcompiling](https://www.balena.io/docs/learn/getting-started/raspberrypi3/rust)
 
 - [ ] [Crosscompiling on TravisCI?](https://users.rust-lang.org/t/compilation-server/16250)
 
