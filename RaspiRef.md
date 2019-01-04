@@ -1,3 +1,12 @@
+* [ARM support on Rust](#arm-support-on-rust)
+* [Crosscompiling for armv6](#crosscompiling-for-armv6)
+* [Docker container with ARM image](#docker-container-with-arm-image)
+* [Using balena.io](#balena)
+* [Using QEMU](#qemu)
+* [Other resources](#other-resources)
+
+### ARM support on Rust
+
 Rust ARM/ARM64 platform support: https://forge.rust-lang.org/platform-support.html#tier-2
 
 Raspberry Models and CPU arch:
@@ -32,11 +41,14 @@ Rust Docker images for x86-64 and ARM/ARM64 as well:
 
 ```
 $ cat ~/.cargo/config
-[target.arm-unknown-linux-gnueabihf]
-linker = "arm-linux-gnueabihf-gcc"
+[target.arm-unknown-linux-gnueabi]
+linker = "arm-linux-gnueabi-gcc"
 ```
-
 `$ sudo apt install gcc-arm-linux-gnueabi`
+
+Theoretically also the target `arm-unknown-linux-gnueabihf` should work for Raspi model 1, but it doesn't (search this document for "Illegal instruction").
+
+Possibly some problems on the Debian crosscompile toolchain?
 
 #### Build for the target
 
@@ -96,7 +108,7 @@ version = "0.9.1"
 features = ["bundled"]
 ```
 
-#### Error: the executable is not correct for the PI
+#### Error: GLIBC on host does not match Raspian
 ```
 # ./open_taffeta_bin
 ./open_taffeta_bin: /usr/lib/libc.so.6: version `GLIBC_2.28' not found (required by ./open_taffeta_bin)
@@ -130,7 +142,18 @@ sudo apt-get clean
 sudo apt-get autoremove
 ```
 
-[Tutorial on how to share the connectivity of the host](https://wiki.archlinux.org/index.php/Internet_sharing) (doesn't work)
+#### Error: crosscompiled binary does work on target Raspi model 1
+
+Crosscompiling target `arm-unknown-linux-gnueabihf` does not work on Raspi model 1, but it should!
+
+```
+$ ./open_taffeta_bin
+Illegal instruction
+```
+
+#### Solution
+
+None that I know of. As a workaround, choose the other armv6 target `arm-unknown-linux-gnueabi` (minus the `-hf` part).
 
 #### Problem: compiling takes ages!
 
@@ -163,9 +186,9 @@ Illegal instruction
 
 #### Solution
 
-WTF, none. Docker CE is not available for Raspberry Pi model 1?
+WTF, none. Docker CE does not work for `armhf` target?
 
-#### Balena
+### Balena
 
 - Workflow:
   - Install a Raspi image that autoconnects to the webpanel
