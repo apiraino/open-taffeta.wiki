@@ -79,7 +79,19 @@ linker = "arm-linux-gnueabi-gcc"
 
 #### Solution
 
-Install `libssl-dev`
+(not sure) Install `libssl-dev`
+
+Compile openssl for ARM
+``` bash
+wget https://www.openssl.org/source/openssl-1.0.xx.tar.gz
+tar xzf openssl-1.0.xx.tar.gz
+export MACHINE=arm ARCH=arm CC=arm-linux-gnueabi-gcc
+cd openssl-1.0.xx && ./config shared && make
+export OPENSSL_LIB_DIR=/tmp/openssl-1.0.xx
+export OPENSSL_INCLUDE_DIR=/tmp/openssl-1.0.xx/include
+```
+
+source: https://stackoverflow.com/a/37378989
 
 #### Error: Cannot link to sqlite3
 ```
