@@ -33,20 +33,12 @@ All responses are `application/json`.
     ```
 - [ ] `/admin`: manage users (authenticated)
 - [x] `/users?active=true`: list of (active) guests
-- [ ] `PUT /door/<id>`: ring (human) or open door (from RPI)
-  (authenticated?)
-  - request
-    ```
-    {
-        "action": ['open', 'ring']
-    }
-    ```
-  - will save door_id+timestamp (after 30 secs delete "rung" will
-    become false)
+- [x] `POST /door/<id>`: open door (from RPI) (authenticated)
+  - after 60 secs the door will close again
   - response 201
     ```
     {
-        "msg": "opening / ringing door / doorbell not being rung"
+        "msg": "Buzzing door ..."
     }
     ```
   - response 401
@@ -65,3 +57,20 @@ All responses are `application/json`.
     ```
 - [x] `DELETE /door/<id>`: delete a door
   - response 204
+
+### Examples
+
+#### Signup
+```
+curl -X POST https://localhost:8080/signup \
+    -H "Content-Type: application/json" \
+    -d '{"username":"my_username", "email":"user@mydomain.com", "password":"123456"}'
+
+```
+
+#### Buzz door
+```
+curl -X POST https://localhost:8080/door/1 \
+    -H "Content-Type: application/json" \
+    -H "authorization: Bearer xxx"
+```

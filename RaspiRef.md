@@ -82,6 +82,9 @@ linker = "arm-linux-gnueabi-gcc"
 (not sure) Install `libssl-dev`
 
 Compile openssl for ARM
+
+Notice: `openssl-1.0.2q` does not match the version on the Raspi, `openssl-1.1.1b` seems to work.
+
 ``` bash
 wget https://www.openssl.org/source/openssl-1.0.xx.tar.gz
 tar xzf openssl-1.0.xx.tar.gz
