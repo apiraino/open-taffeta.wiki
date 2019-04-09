@@ -41,10 +41,10 @@ Rust Docker images for x86-64 and ARM/ARM64 as well:
 
 ```
 $ cat ~/.cargo/config
-[target.arm-unknown-linux-gnueabi]
-linker = "arm-linux-gnueabi-gcc"
+[target.arm-unknown-linux-gnueabihf]
+linker = "arm-linux-gnueabihf-gcc"
 ```
-`$ sudo apt install gcc-arm-linux-gnueabi`
+`$ sudo apt install gcc-arm-linux-gnueabihf`
 
 Theoretically also the target `arm-unknown-linux-gnueabihf` should work for Raspi model 1, but it doesn't (search this document for "Illegal instruction").
 
@@ -54,13 +54,13 @@ Possibly some problems on the Debian crosscompile toolchain?
 
 compile cmd:
 
-`$ PKG_CONFIG_ALLOW_CROSS=1 cargo build --target=arm-unknown-linux-gnueabi`
+`$ PKG_CONFIG_ALLOW_CROSS=1 cargo build --target=arm-unknown-linux-gnueabihf`
 
-Can remove `--target=arm-unknown-linux-gnueabi` if we have:
+Can remove `--target=arm-unknown-linux-gnueabihf` if we have:
 ```
 $ cat ~/.cargo/config
-[target.arm-unknown-linux-gnueabi]
-linker = "arm-linux-gnueabi-gcc"
+[target.arm-unknown-linux-gnueabihf]
+linker = "arm-linux-gnueabihf-gcc"
 ```
 
 #### Error: cannot compile due to missing libssl-dev
@@ -79,8 +79,6 @@ linker = "arm-linux-gnueabi-gcc"
 
 #### Solution
 
-(not sure) Install `libssl-dev`
-
 Compile openssl for ARM
 
 Notice: `openssl-1.0.2q` does not match the version on the Raspi, `openssl-1.1.1b` seems to work.
@@ -88,7 +86,7 @@ Notice: `openssl-1.0.2q` does not match the version on the Raspi, `openssl-1.1.1
 ``` bash
 wget https://www.openssl.org/source/openssl-1.0.xx.tar.gz
 tar xzf openssl-1.0.xx.tar.gz
-export MACHINE=arm ARCH=arm CC=arm-linux-gnueabi-gcc
+export MACHINE=arm ARCH=arm CC=arm-linux-gnueabihf-gcc
 cd openssl-1.0.xx && ./config shared && make
 export OPENSSL_LIB_DIR=/tmp/openssl-1.0.xx
 export OPENSSL_INCLUDE_DIR=/tmp/openssl-1.0.xx/include
