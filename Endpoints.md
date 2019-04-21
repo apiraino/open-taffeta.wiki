@@ -7,7 +7,6 @@ All responses are `application/json`.
   - request
     ```
     {
-        "username": "john",
         "email": "hey@email.com",
         "password": "123456"
     }
@@ -18,7 +17,6 @@ All responses are `application/json`.
     {
         "user": {
             "id": 123,
-            "username": "john",
             "email": "hey@email.com",
             "token": "a1b2c3d4"
         }
@@ -29,6 +27,24 @@ All responses are `application/json`.
     {
         "status": "error",
         "detail": "error description"
+    }
+    ```
+- [x] `/login`: user login
+  - request
+    ```
+    {
+        "email": "hey@email.com",
+        "password": "123456"
+    }
+    ```
+  - response 201
+    ```
+    {
+        "user": {
+            "id": 123,
+            "email": "hey@email.com",
+            "token": "a1b2c3d4"
+        }
     }
     ```
 - [ ] `/admin`: manage users (authenticated)
