@@ -4,3 +4,4 @@ Welcome to the open-taffeta wiki!
 * [Caveats](Caveats)
 * [Sqlite quick reference](SqliteReference)
 * [Raspberry Pi deployment](RaspiRef)
+* [Tips for a faster build](FasterBuild)
