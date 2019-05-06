@@ -1,6 +1,6 @@
 ### Check the SQLite file
 
-`$ sqlite3 app.db`
+`sqlite3 app.db`
 
 `sqlite> .tables`
 
