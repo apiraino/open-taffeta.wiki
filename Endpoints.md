@@ -11,7 +11,7 @@ All responses are `application/json`.
         "password": "123456"
     }
     ```
-  - will create user with `active=true`
+  - will create user with `active=false`
   - response 201
     ```
     {
