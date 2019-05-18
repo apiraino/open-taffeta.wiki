@@ -88,5 +88,5 @@ curl -X POST https://localhost:8080/signup \
 ```
 curl -X POST https://localhost:8080/door/1 \
     -H "Content-Type: application/json" \
-    -H "authorization: Bearer xxx"
+    -H "authorization: xxx"
 ```
