@@ -7,3 +7,5 @@
 `sqlite> .schema users`
 
 `sqlite> select * from users;`
+
+`sqlite> .read script.sql`
