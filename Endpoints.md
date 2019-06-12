@@ -16,20 +16,20 @@ Authorization tokens: for every signup and login a new token will be generated. 
   - will create user with `active=false`
   - response 201
     ```
-{
-  "auth": {
-    "client_id": "client-type-web",
-    "exp": "2019-12-09T14:54:47",
-    "token": "xxx",
-    "user_id": 2
-  },
-  "user": {
-    "email": "user1@domain.com",
-    "id": 2,
-    "is_active": false,
-    "role": "user"
-  }
-}
+    {
+      "auth": {
+        "client_id": "client-type-web",
+        "exp": "2019-12-09T14:54:47",
+        "token": "xxx",
+        "user_id": 2
+      },
+      "user": {
+        "email": "user1@domain.com",
+        "id": 2,
+        "is_active": false,
+        "role": "user"
+      }
+    }
     ```
   - response 400
     ```
@@ -48,32 +48,33 @@ Authorization tokens: for every signup and login a new token will be generated. 
     ```
   - response 201
     ```
-{
-  "auth": {
-    "client_id": "client-type-web",
-    "exp": "2019-12-09T14:57:34",
-    "token": "xxx",
-    "user_id": 2
-  },
-  "user": {
-    "email": "user@domain.com",
-    "id": 2,
-    "is_active": true,
-    "role": "user"
-  }
-}
+    {
+      "auth": {
+        "client_id": "client-type-web",
+        "exp": "2019-12-09T14:54:47",
+        "token": "xxx",
+        "user_id": 2
+      },
+      "user": {
+        "email": "user1@domain.com",
+        "id": 2,
+        "is_active": false,
+        "role": "user"
+      }
+    }
     ```
 - [x] `/users/:id`: user detail
-  - response 200
-```
-{
-  "user": {
-    "email": "user@domain.com",
-    "id": 2,
-    "is_active": true,
-    "role": "user"
-}
-```
+    - response 200
+    ```
+    {
+      "user": {
+        "email": "user1@domain.com",
+        "id": 2,
+        "is_active": false,
+        "role": "user"
+      }
+    }
+    ```
 - [x] `/admin`: manage users (authenticated, admins only)
 - [x] `/users?active=true`: list of (active) guests
 - [x] `POST /door/<id>`: open door (from RPI) (authenticated)
