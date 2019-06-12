@@ -13,7 +13,7 @@ Authorization tokens: for every signup and login a new token will be generated. 
         "password": "123456"
     }
     ```
-  - will create user with `active=false`
+  - will create user with `is_active=false`
   - response 201
     ```
     {
@@ -31,7 +31,7 @@ Authorization tokens: for every signup and login a new token will be generated. 
       }
     }
     ```
-  - response 400
+  - response 400/422
     ```
     {
         "status": "error",
@@ -77,6 +77,38 @@ Authorization tokens: for every signup and login a new token will be generated. 
     ```
 - [x] `/admin`: manage users (authenticated, admins only)
 - [x] `/users?active=true`: list of (active) guests
+  - response 200
+    ```
+    {
+        "users": [
+            {
+                "id": 123,
+                "email": "user123@domain.com",
+                "is_active": true,
+                "role": "user"
+            },
+            {
+                "id": 456,
+                "email": "user456@domain.com",
+                "is_active": true,
+                "role": "user"
+            },
+        ]
+
+    }
+    ```
+- [x] `/users/:id`: detail for a user
+  - response 200
+    ```
+    {
+        "user": {
+            "id": 123,
+            "email": "user123@domain.com",
+            "is_active": true,
+            "role": "user"
+        },
+    }
+    ```
 - [x] `POST /door/<id>`: open door (from RPI) (authenticated)
   - after 60 secs the door will close again
   - response 201
@@ -111,7 +143,6 @@ Authorization tokens: for every signup and login a new token will be generated. 
 curl -X POST https://localhost:8080/signup \
     -H "Content-Type: application/json" \
     -d '{"username":"my_username", "email":"user@mydomain.com", "password":"123456"}'
-
 ```
 
 #### Buzz door

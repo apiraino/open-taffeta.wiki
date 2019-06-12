@@ -1,10 +1,8 @@
 ### Check the SQLite file
 
-`sqlite3 app.db`
+`sqlite3 app.db ".tables"`
 
-`sqlite> .tables`
-
-`sqlite> .schema users`
+`sqlite3 app.db ".schema users"`
 
 `sqlite> select * from users;`
 

@@ -61,3 +61,15 @@ error[E0658]: The attribute `catch` is currently unknown to the compiler and may
 
 ### Q: Edition 2018: `rocket_contrib` diesel procedural macro re-exports.
 #### A: not ready for prime time (as of December 2018)
+
+### Q: Compiling fails with error: unrecognized command line option ‘-m64’
+
+full error:
+
+``` bash
+arm-linux-gnueabihf-gcc: error: unrecognized command line option ‘-m64’
+thread 'main' panicked at 'execution failed', /home/jman/.cargo/registry/src/github.com-1ecc6299db9ec823/ring-0.13.5/build.rs:645:9
+note: Run with `RUST_BACKTRACE=1` environment variable to display a backtrace.
+```
+
+#### A: Dude, unset `$CC` before compiling open-taffeta
